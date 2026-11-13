@@ -45,10 +45,13 @@ def SITL_controlUpdate(sitl: SITLHandle, control_msg: dict):
       reported_att_x.append(np.nan)
       flip_flop = False
     
-  if "deploy_parachute" in control_msg:
-    if control_msg["deploy_parachute"] == True:
-      pass
-      # deploy parachute
+  if ("deploy_drogue" in control_msg) and (control_msg["deploy_drogue"]):
+    # deploy drogue chute
+    magnetar.deployDrogueChute()
+  if ("deploy_main" in control_msg) and (control_msg["deploy_main"]):
+    # deploy main chute
+    magnetar.deployMainChute()
+    
 
 def SITL_createSensorData(sitl: SITLHandle) -> dict:
   '''Must return sensor data to be parsed by the simulated flight computer.

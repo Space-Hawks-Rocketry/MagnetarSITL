@@ -33,8 +33,24 @@ class MagnetarModel:
         )
         print("STATUS: Finished RocketPy flight simulation.")
         
+        self.drogue_is_deployed = False
+        self.main_is_deployed = False
+        self.deploy_drogue = False
+        self.deploy_main = False
+        
+    def deployDrogueChute(self):
+        self.deploy_drogue = True
+        
+    def deployMainChute(self):
+        self.deploy_main = True
+        
     def update(self, t: float):
         self.t = t
+        
+        if (self.deploy_drogue and not self.drogue_is_deployed):
+            # rerun rocketpy sim with drogue chute at current t
+        if (self.deploy_main and not self.main_is_deployed):
+            # rerun rocketpy sim with main chute at current t
         
     def measure(self):
         bmi323_a   = _nearest_reading(rocket.bmi323_accel, self.t)

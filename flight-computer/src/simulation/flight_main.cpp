@@ -8,6 +8,12 @@
 const float LOOP_DT = 0.01;
 static float t = 0.0f;
 
+//// Parachute deployment sim test
+bool deployed_drogue = false;
+bool deployed_main = false;
+float drogue_deployment_time = 3;
+float main_deployment_time = 6;
+
 ControlStep setup(json sensor_data) {
     return {.control_msg = {}, .execution_time = 0.01};
 }
@@ -42,6 +48,16 @@ ControlStep loop(json sensor_data) {
     
 
     control_msg["report"] = report;
+
+    //// Parachute deployment sim test
+    if ((t >= drogue_deployment_time) && (!deployed_drogue)) {
+        deployed_drogue = true;
+        control_msg["deploy_drogue"] = true;
+    }
+    if ((t >= main_deployment_time) && (!deployed_main)) {
+        deployed_main = true;
+        control_msg["deploy_main"] = true;
+    }
 
     // output commands
     
