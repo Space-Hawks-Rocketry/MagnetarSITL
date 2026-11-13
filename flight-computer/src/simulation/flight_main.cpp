@@ -11,8 +11,8 @@ static float t = 0.0f;
 //// Parachute deployment sim test
 bool deployed_drogue = false;
 bool deployed_main = false;
-float drogue_deployment_time = 3;
-float main_deployment_time = 6;
+float drogue_deployment_time = 4;
+float main_deployment_time = 8;
 
 ControlStep setup(json sensor_data) {
     return {.control_msg = {}, .execution_time = 0.01};
@@ -53,6 +53,7 @@ ControlStep loop(json sensor_data) {
     if ((t >= drogue_deployment_time) && (!deployed_drogue)) {
         deployed_drogue = true;
         control_msg["deploy_drogue"] = true;
+        std::cout << "COMPUTER: deploy drogue at " << t << "s" << std::endl;
     }
     if ((t >= main_deployment_time) && (!deployed_main)) {
         deployed_main = true;

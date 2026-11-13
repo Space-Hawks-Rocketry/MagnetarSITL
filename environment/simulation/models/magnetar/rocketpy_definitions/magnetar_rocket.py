@@ -6,6 +6,7 @@ from .sensors.gyroscopes import *
 from .sensors.barometers import *
 from .sensors.magnetometers import *
 from .sensors.gnss_receivers import *
+from .parachutes import *
 
 # Geometry sized (see module docstring) so the dry CP-CG separation is 0.20 m.
 # Coordinate origin = dry (no-motor) center of mass, "tail_to_nose" orientation.
