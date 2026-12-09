@@ -1,7 +1,8 @@
-from rocketpy import Accelerometer
+# from rocketpy import Accelerometer
+from ...rocketpy_classes.patched_accelerometer import PatchedAccelerometer
 from ..constants import g
 
-adxl375_accel = Accelerometer(
+adxl375_accel = PatchedAccelerometer(
     sampling_rate=200,
     orientation=(0, 0, 0),
     measurement_range=200 * g,              # 1961.3 m/s^2
@@ -13,7 +14,7 @@ adxl375_accel = Accelerometer(
     name="ADXL375 Accelerometer",
 )
 
-bmi323_accel = Accelerometer(
+bmi323_accel = PatchedAccelerometer(
     sampling_rate=200,
     orientation=(0, 0, 0),
     measurement_range=8 * g,                # 78.45 m/s^2
@@ -25,7 +26,7 @@ bmi323_accel = Accelerometer(
     name="BMI323 Accelerometer",
 )
 
-lsm6dso32_accel = Accelerometer(
+lsm6dso32_accel = PatchedAccelerometer(
     sampling_rate=200,
     orientation=(0, 0, 0),
     measurement_range=32 * g,               # 313.8 m/s^2
@@ -37,7 +38,7 @@ lsm6dso32_accel = Accelerometer(
     name="LSM6DSO32 Accelerometer",
 )
 
-truth_accel = Accelerometer(
+truth_accel = PatchedAccelerometer(
     sampling_rate=200,
     orientation=(0, 0, 0),
     consider_gravity=False,

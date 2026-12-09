@@ -131,7 +131,6 @@ class MagnetarModel:
                 "mag": vec3(truth_m),
                 "gnss_pos": vec3(truth_gnss)
             },
-
             "main_battery": None,
             "pyro": {
                 "battery": None,

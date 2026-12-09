@@ -14,6 +14,8 @@ bool deployed_main = false;
 float drogue_deployment_time = 4;
 float main_deployment_time = 8;
 
+float last_alt = 0;
+
 ControlStep setup(json sensor_data) {
     return {.control_msg = {}, .execution_time = 0.01};
 }
@@ -49,16 +51,29 @@ ControlStep loop(json sensor_data) {
 
     control_msg["report"] = report;
 
-    //// Parachute deployment sim test
-    if ((t >= drogue_deployment_time) && (!deployed_drogue)) {
+    // //// Parachute deployment sim test
+    // if ((t >= drogue_deployment_time) && (!deployed_drogue)) {
+        // deployed_drogue = true;
+        // control_msg["deploy_drogue"] = true;
+        // std::cout << "COMPUTER: deploy drogue at " << t << "s" << std::endl;
+    // }
+    // if ((t >= main_deployment_time) && (!deployed_main)) {
+    //     deployed_main = true;
+    //     control_msg["deploy_main"] = true;
+    // }
+
+    float true_alt = sensor_data["truth"]["gnss_pos"]["x"];
+    if ((last_alt > true_alt) && (!deployed_drogue)) {
         deployed_drogue = true;
         control_msg["deploy_drogue"] = true;
         std::cout << "COMPUTER: deploy drogue at " << t << "s" << std::endl;
     }
-    if ((t >= main_deployment_time) && (!deployed_main)) {
+    if ((200 > true_alt) && (!deployed_main) && (deployed_drogue)) {
         deployed_main = true;
         control_msg["deploy_main"] = true;
+        std::cout << "COMPUTER: deploy main at " << t << "s" << std::endl;
     }
+    last_alt = true_alt;
 
     // output commands
     

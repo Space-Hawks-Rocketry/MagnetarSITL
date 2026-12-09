@@ -62,9 +62,5 @@ def SITL_finish(sitl: SITLHandle):
   '''Called immediately before stopping the simulation.'''
   print("STATUS: Finished SITL simulation.")
   
-  # plt.plot(reported_t, reported_att_x, 'r*')
-  # plt.show()
-  
-  magnetar.flight.info()
-  magnetar.flight.altitude()
-  
+  plt.plot(reported_t, reported_att_x, 'r*')
+  plt.show()
