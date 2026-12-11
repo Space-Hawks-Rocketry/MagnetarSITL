@@ -23,6 +23,7 @@ RUN apt-get update && \
         python3-pip \
         libzmq3-dev \
         cppzmq-dev \
+        libeigen3-dev \
         nlohmann-json3-dev
 
 

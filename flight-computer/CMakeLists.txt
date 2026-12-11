@@ -10,8 +10,10 @@ file(GLOB_RECURSE SOURCES "src/*.cpp" "include/*.cpp")
 # Add the found files to your executable or library
 add_executable(FlightComputer ${SOURCES})
 
+find_package(Eigen3 3.3 REQUIRED NO_MODULE)
+
 # Add necessary libraries
-target_link_libraries(FlightComputer PRIVATE zmq)
+target_link_libraries(FlightComputer PRIVATE zmq Eigen3::Eigen)
 
 
 # 1. Recursively find all header files (.h, .hpp, etc.)
