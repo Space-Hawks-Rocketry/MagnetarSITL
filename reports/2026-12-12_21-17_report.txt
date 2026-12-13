@@ -1,0 +1,29 @@
+====================================================================================
+ SIMULATION REPORT                                               2026-12-12 21:17:18
+====================================================================================
+
+APOGEE
+------------------------------------------------------------------------------------
+                            Time [s]      Height [m]
+  True                             —               —
+  Estimated                    9.999         1247.48
+  Error (est - true)               —               —
+  Ascent/descent split at t = 9.999 s (estimated apogee)
+
+POSITION ERROR [m]  (est - true)
+------------------------------------------------------------------------------------
+  Not available (missing estimate and/or truth data).
+
+VELOCITY ERROR [m/s]  (est - true)
+------------------------------------------------------------------------------------
+  Not available (missing estimate and/or truth data).
+
+ACCELERATION ERROR [m/s^2]  (est - true)
+------------------------------------------------------------------------------------
+  Not available (missing estimate and/or truth data).
+
+ANGULAR RATE ERROR [deg/s]  (est - true)
+------------------------------------------------------------------------------------
+  Not available (missing estimate and/or truth data).
+
+====================================================================================

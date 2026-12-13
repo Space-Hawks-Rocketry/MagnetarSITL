@@ -13,6 +13,7 @@ env = Environment(
     longitude=LAUNCH_LON,
     elevation=LAUNCH_ELEVATION,
 )
+print("Environment Elevation:", env.elevation)
 env.set_date(launch_date, timezone="UTC")
 env.set_atmospheric_model(type="standard_atmosphere")  # swap for "Forecast"/"Reanalysis" if desired
 

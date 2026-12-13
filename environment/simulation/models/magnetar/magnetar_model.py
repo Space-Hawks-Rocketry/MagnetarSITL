@@ -26,13 +26,14 @@ class MagnetarModel:
         self.t = t0
         self._runFlightSim()
         
+        
     def _runFlightSim(self):
         print("\nSTATUS: Simulating RocketPy flight...")
         self.flight = Flight(
             rocket=rocket.rocket,
             environment=env,
             rail_length=5.2,
-            inclination=85,
+            inclination=90,
             heading=0,
         )
         print("STATUS: Finished RocketPy flight simulation.")
@@ -54,7 +55,8 @@ class MagnetarModel:
         if (self.deploy_drogue and not self.drogue_is_deployed):
             # rerun rocketpy sim with drogue chute at current t
             deploy_time = t - 2*0.01 # compensate for sim delay (trust lol)
-            post_apogee = deploy_time > self.flight.apogee_time
+            print("drogue deploy time", t)
+            post_apogee = deploy_time >= self.flight.apogee_time
             deploy_altitude = self.flight.altitude(deploy_time)
             parachutes.addDrogueChute(rocket.rocket, deploy_altitude, post_apogee)
             self._runFlightSim()
@@ -62,11 +64,13 @@ class MagnetarModel:
             self.drogue_is_deployed = True
         if (self.deploy_main and not self.main_is_deployed):
             # rerun rocketpy sim with main chute at current t
-            deploy_time = t - 2*0.01 # compensate for sim delay (trust lol)
+            print("pilot deploy time", t)
+            deploy_time = t - 2*0.01 # compensate for sim delay (trust lol). 0.01 is based on internal rocketpy time step
             post_apogee = deploy_time > self.flight.apogee_time
             deploy_altitude = self.flight.altitude(deploy_time)
             parachutes.addPilotChute(rocket.rocket, deploy_altitude, post_apogee)
             parachutes.addMainChute(rocket.rocket, deploy_altitude-10, post_apogee) # deploy main after pilot (MUST CHANGE)
+            
             self._runFlightSim()
             
             self.main_is_deployed = True
