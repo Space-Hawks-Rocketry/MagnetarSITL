@@ -21,10 +21,10 @@ ControlStep setup(json sensor_data) {
 ControlStep loop(json sensor_data) {
     json control_msg;
     //// Read sensor data
-    // json jaccel = sensor_data["lsm6dso32"]["accel"];
-    // json jgyro = sensor_data["bmi323"]["gyro"];
-    json jaccel = sensor_data["truth"]["accel"];
-    json jgyro = sensor_data["truth"]["gyro"];
+    json jaccel = sensor_data["lsm6dso32"]["accel"];
+    json jgyro = sensor_data["lsm6dso32"]["gyro"];
+    // json jaccel = sensor_data["truth"]["accel"];
+    // json jgyro = sensor_data["truth"]["gyro"];
 
     //// Serialize sensor data (ENU)
     Eigen::Vector3d accel_b(jaccel["x"], jaccel["y"], jaccel["z"]);
