@@ -20,5 +20,5 @@ bmp581_baro = Barometer(
 
 truth_baro = Barometer(
     sampling_rate=50,
-    name="BMP581",
+    name="True BPS",
 )

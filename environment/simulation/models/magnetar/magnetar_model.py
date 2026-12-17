@@ -131,7 +131,7 @@ class MagnetarModel:
             "truth": {
                 "accel": vec3(truth_a),
                 "gyro": vec3(truth_g),
-                "pressure": truth_b[1] if not (truth_b is None) else None,
+                "baro": truth_b[1] if not (truth_b is None) else None,
                 "mag": vec3(truth_m),
                 "gnss_pos": vec3(truth_gnss)
             },

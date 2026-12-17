@@ -27,5 +27,5 @@ lsm6dso32_gyro = Gyroscope(
 truth_gyro = Gyroscope(
     sampling_rate=200,
     orientation=(0, 0, 0),
-    name="LSM6DSO32 Gyroscope",
+    name="True Gyroscope",
 )

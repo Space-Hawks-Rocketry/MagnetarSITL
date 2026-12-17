@@ -36,6 +36,6 @@ truth_mag = Magnetometer(
     sampling_rate=100,
     geomagnetic_data=geomagnetic_data,
     orientation=(0, 0, 0),
-    name="RM3100",
+    name="True Magnetometer",
 )
 

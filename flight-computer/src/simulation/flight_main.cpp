@@ -2,6 +2,8 @@
 #include "iostream"
 #include "math.h"
 #include <Eigen/Dense>
+#include "vkf.hpp"
+
 
 const float LOOP_DT = 0.01;
 
@@ -13,6 +15,7 @@ Eigen::Vector3d vel_w(0, 0, 0);
 float last_alt = 0;
 bool drogue_deployed = false;
 bool main_deployed = false;
+VKF *vkf = new VKF(10.0, 0.0);
 
 ControlStep setup(json sensor_data) {
     return {.control_msg = {}, .execution_time = 0.01};
@@ -21,15 +24,16 @@ ControlStep setup(json sensor_data) {
 ControlStep loop(json sensor_data) {
     json control_msg;
     //// Read sensor data
-    json jaccel = sensor_data["lsm6dso32"]["accel"];
-    json jgyro = sensor_data["lsm6dso32"]["gyro"];
-    // json jaccel = sensor_data["truth"]["accel"];
-    // json jgyro = sensor_data["truth"]["gyro"];
+    // json jaccel = sensor_data["lsm6dso32"]["accel"];
+    // json jgyro = sensor_data["lsm6dso32"]["gyro"];
+    json jaccel = sensor_data["truth"]["accel"];
+    json jgyro = sensor_data["truth"]["gyro"];
+    float baro = sensor_data["truth"]["baro"];
 
     //// Serialize sensor data (ENU)
     Eigen::Vector3d accel_b(jaccel["x"], jaccel["y"], jaccel["z"]);
     Eigen::Quaterniond q_omega(0, jgyro["x"], jgyro["y"], jgyro["z"]); // quaternionized angular rate
-    
+
     //// Integrate world quaternion
     Eigen::Quaterniond q_dot(0.5 * (q * q_omega).coeffs());
     q.coeffs() += q_dot.coeffs() * LOOP_DT;
@@ -37,6 +41,8 @@ ControlStep loop(json sensor_data) {
 
     //// Transform body-frame accel to world-frame
     Eigen::Vector3d accel_w = q * accel_b;
+
+    vkf->predict(accel_w(2), LOOP_DT);
 
     //// Integrate linear transforms
     vel_w += accel_w * LOOP_DT;

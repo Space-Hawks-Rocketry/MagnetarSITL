@@ -42,5 +42,5 @@ truth_accel = PatchedAccelerometer(
     sampling_rate=200,
     orientation=(0, 0, 0),
     consider_gravity=False,
-    name="LSM6DSO32 Accelerometer",
+    name="True Accelerometer",
 )

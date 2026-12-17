@@ -9,5 +9,5 @@ max_f10s_gnss = GnssReceiver(
 
 truth_gnss = GnssReceiver(
     sampling_rate=10,
-    name="Max-F10S"
+    name="True GNSS"
 )
